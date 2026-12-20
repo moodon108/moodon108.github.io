@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>올영 · 다이소 vs 쿠팡 최저가 보드 | 무드온 픽</title>
+  <meta name="description" content="올리브영·다이소 인기 보습템과 겨울 생활가전의 쿠팡 로켓배송 실시간 가격 비교 보드">
+  <meta property="og:title" content="올영 · 다이소 vs 쿠팡 최저가 보드 | 무드온 픽">
+  <meta property="og:description" content="품절 잦은 인기템, 어디서 사는 게 더 싼지 바로 비교해 보세요.">
+  <style>
+    :root {
+      --ground: #F6F7F9; --card: #FFFFFF; --fill: #F3F4F6;
+      --text: #111214; --quiet: #6B7078; --key: #000000; --on-key: #FFFFFF;
+      --blue: #1D4ED8; --blue-bg: rgba(37, 99, 235, .10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114; --card: #1B1D22; --fill: rgb(255 255 255 / .07);
+        --text: #F4F5F7; --quiet: #B6BAC4; --key: #F4F5F7; --on-key: #111214;
+        --blue: #60A5FA; --blue-bg: rgba(96, 165, 250, .14);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--ground); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums; word-break: keep-all;
+      padding: 16px 16px 40px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .nav a { color: var(--quiet); text-decoration: none; font-weight: 600; }
+    .card { background: var(--card); border-radius: 20px; padding: 18px; }
+    .hero { background: #14181F; color: #FFFFFF; }
+    .hero .quiet { color: rgba(255,255,255,.72); }
+    .hero h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .hero p { margin: 6px 0 0; font-size: 13px; line-height: 1.45; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      appearance: none; border: 0; border-radius: 999px; background: var(--card); color: var(--text);
+      font: inherit; font-size: 13px; font-weight: 600; padding: 10px 14px; min-height: 44px; cursor: pointer;
+    }
+    .chip.active { background: var(--key); color: var(--on-key); }
+    .grid { display: grid; gap: 10px; }
+    .deal { background: var(--card); border-radius: 20px; padding: 16px; display: grid; gap: 10px; }
+    .deal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .deal-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .badge {
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: var(--blue-bg); color: var(--blue); white-space: nowrap;
+    }
+    .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pbox { background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+    .plabel { font-size: 12px; color: var(--quiet); }
+    .pval { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .pnote { font-size: 11px; color: var(--quiet); margin-top: 2px; }
+    .tip { font-size: 13px; color: var(--quiet); margin: 0; line-height: 1.45; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; border-radius: 12px; background: var(--key); color: var(--on-key);
+      text-decoration: none; font-size: 14px; font-weight: 600;
+    }
+    .foot { font-size: 12px; color: var(--quiet); line-height: 1.5; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <a href="./index.html">← 무드온 픽 홈</a>
+      <a href="./budget.html">신혼 가전 예산 계산기 →</a>
+    </nav>
+
+    <section class="card hero">
+      <h1>올영 · 다이소 vs 쿠팡 최저가 보드</h1>
+      <p class="quiet">2026.12.21 업데이트 · 인기 보습·생활템 실제 가격 비교</p>
+    </section>
+
+    <div class="chips">
+      <button class="chip active" data-cat="all">전체 보기</button>
+      <button class="chip" data-cat="beauty">뷰티 · 보습</button>
+      <button class="chip" data-cat="living">겨울 가전 · 생활</button>
+    </div>
+
+    <section class="grid" id="deals"></section>
+
+    <p class="foot">※ 이 포스팅/페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </main>
+
+  <script>
+    const DEALS = [
+      {
+        cat: 'beauty',
+        title: '라운드랩 1025 독도 토너 500ml',
+        badge: '쿠팡 14,700원 더 저렴',
+        leftLabel: '올리브영 (500+100ml 기획)', leftPrice: '27,000원', leftNote: '100ml 추가 기획',
+        rightLabel: '쿠팡 로켓배송 (500ml)', rightPrice: '12,300원', rightNote: '10ml당 246원',
+        tip: '단순 용량 대비 단가로 봐도 대용량 본품만 필요할 땐 쿠팡 반값대가 훨씬 유리해요.',
+        url: 'https://www.coupang.com/np/search?q=%EB%9D%BC%EC%9A%B4%EB%93%9C%EB%9E%A9+%EB%8F%85%EB%8F%84+%ED%86%A0%EB%84%88+500ml'
+      },
+      {
+        cat: 'beauty',
+        title: '토리든 솔리드인 세라마이드 립 에센스',
+        badge: '쿠팡 2개입 가성비',
+        leftLabel: '올리브영 (11ml+3ml 기획)', leftPrice: '7,700원', leftNote: '컬러립 3ml 증정',
+        rightLabel: '쿠팡 로켓배송 (11ml×2개)', rightPrice: '8,380원', rightNote: '개당 4,190원꼴',
+        tip: '무색 보습용으로 여러 개 쟁여두실 거면 개당 4천 원 초반인 쿠팡 2개입이 알뜰해요.',
+        url: 'https://www.coupang.com/np/search?q=%ED%86%A0%EB%A6%AC%EB%93%A0+%EB%A6%BD+%EC%97%90%EC%84%BC%EC%8A%A4'
+      },
+      {
+        cat: 'beauty',
+        title: '에스트라 아토베리어365 크림',
+        badge: '쿠팡 재고·단가 유리',
+        leftLabel: '올리브영 (80ml)', leftPrice: '25,300원', leftNote: '품절 잦은 편 (10ml당 3,162원)',
+        rightLabel: '쿠팡 로켓배송 (플러스 90ml)', rightPrice: '27,970원', rightNote: '10ml당 3,108원',
+        tip: '올리브영 온라인 품절이 잦은 편인데, 쿠팡 90ml 플러스는 10ml당 단가도 더 낮아요.',
+        url: 'https://www.coupang.com/np/search?q=%EC%97%90%EC%8A%A4%ED%8A%B8%EB%9D%BC+%EC%95%84%ED%86%A0%EB%B2%A0%EB%A6%AC%EC%96%B4365+%ED%81%AC%EB%A6%BC'
+      },
+      {
+        cat: 'beauty',
+        title: '바세린 립 테라피 스틱 4.8g',
+        badge: '쿠팡 로켓 최저가',
+        leftLabel: '다이소 (4.8g×2개입)', leftPrice: '5,000원', leftNote: '오프라인 방문 필요',
+        rightLabel: '쿠팡 로켓배송 (2개)', rightPrice: '4,500원', rightNote: '1개 2,350원',
+        tip: '다른 로켓배송 장바구니 채울 때 같이 담으면 다이소보다 저렴하게 바로 받아요.',
+        url: 'https://www.coupang.com/np/search?q=%EB%B0%94%EC%84%B8%EB%A6%B0+%EB%A6%BD+%ED%85%8C%EB%9D%BC%ED%94%BC+%EC%8A%A4%ED%8B%B1'
+      },
+      {
+        cat: 'living',
+        title: '홈플래닛 초음파 가습기 4L (RD210)',
+        badge: '리뷰 5.2만개 베스트',
+        leftLabel: '일반 소형 가습기 (2L대)', leftPrice: '15,000~20,000원', leftNote: '밤새 물 보충 필요',
+        rightLabel: '쿠팡 로켓배송 (4L)', rightPrice: '23,690원', rightNote: '상부급수 · 연속 16시간',
+        tip: '침실에서 밤새 틀 첫 가습기로 후기가 압도적으로 많고, 위에서 바로 물 붓는 구조라 편해요.',
+        url: 'https://www.coupang.com/np/search?q=%ED%99%88%ED%94%8C%EB%9E%98%EB%8B%9B+%EC%B4%88%EC%9D%8C%ED%8C%8C+%EA%B0%80%EC%8A%B5%EA%B8%B0+4L'
+      }
+    ];
+
+    const dealsEl = document.getElementById('deals');
+    let currentCat = 'all';
+
+    function render() {
+      dealsEl.innerHTML = '';
+      const filtered = currentCat === 'all' ? DEALS : DEALS.filter(d => d.cat === currentCat);
+      filtered.forEach(d => {
+        const card = document.createElement('article');
+        card.className = 'deal';
+        card.innerHTML = `
+          <div class="deal-top">
+            <h2 class="deal-title">${d.title}</h2>
+            <span class="badge">${d.badge}</span>
+          </div>
+          <div class="prices">
+            <div class="pbox">
+              <div class="plabel">${d.leftLabel}</div>
+              <div class="pval">${d.leftPrice}</div>
+              <div class="pnote">${d.leftNote}</div>
+            </div>
+            <div class="pbox">
+              <div class="plabel">${d.rightLabel}</div>
+              <div class="pval">${d.rightPrice}</div>
+              <div class="pnote">${d.rightNote}</div>
+            </div>
+          </div>
+          <p class="tip">${d.tip}</p>
+          <a class="btn" href="${d.url}" target="_blank" rel="noopener noreferrer">쿠팡 최저가 보러가기</a>
+        `;
+        dealsEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

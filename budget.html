@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>신혼 가전 예산 계산기 | 무드온 픽</title>
+  <meta name="description" content="TV, 냉장고, 워시타워, 에어컨, 로봇청소기 등 혼수·신혼 가전 예산을 한눈에 계산하고 인기 모델 최저가를 비교해 보세요.">
+  <meta property="og:title" content="신혼 가전 예산 계산기 | 무드온 픽">
+  <meta property="og:description" content="필수·선택 혼수 가전 체크하고 목표 예산 안에서 바로 맞춰 보세요.">
+  <style>
+    :root {
+      --ground: #F6F7F9; --card: #FFFFFF; --fill: #F3F4F6;
+      --text: #111214; --quiet: #6B7078; --key: #000000; --on-key: #FFFFFF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #101114; --card: #1B1D22; --fill: rgb(255 255 255 / .07);
+        --text: #F4F5F7; --quiet: #B6BAC4; --key: #F4F5F7; --on-key: #111214;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--ground); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums; word-break: keep-all;
+      padding: 16px 16px 40px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .nav a { color: var(--quiet); text-decoration: none; font-weight: 600; }
+    .card { background: var(--card); border-radius: 20px; padding: 18px; }
+    .hero { background: #14181F; color: #FFFFFF; }
+    .hero .quiet { color: rgba(255,255,255,.72); }
+    .hero-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .title { font-size: 15px; font-weight: 600; margin: 0; }
+    .big-num { font-size: 34px; font-weight: 700; line-height: 1.1; margin: 8px 0 12px; }
+    .big-unit { font-size: 20px; font-weight: 500; opacity: .72; margin-left: 2px; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: #FFFFFF; transition: width 200ms ease-out; }
+    .hero-meta { margin-top: 10px; display: flex; justify-content: space-between; font-size: 13px; flex-wrap: wrap; gap: 8px; }
+    .budget-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .budget-input {
+      appearance: none; border: 0; border-radius: 12px; background: rgba(255,255,255,.12);
+      color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600;
+      padding: 10px 12px; width: 130px; text-align: right;
+    }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      appearance: none; border: 0; border-radius: 999px; background: var(--card); color: var(--text);
+      font: inherit; font-size: 13px; font-weight: 600; padding: 10px 14px; min-height: 44px; cursor: pointer;
+    }
+    .chip.active { background: var(--key); color: var(--on-key); }
+    .list { display: grid; gap: 8px; }
+    .item {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--fill); min-height: 58px; cursor: pointer;
+    }
+    .item.off { opacity: .55; }
+    .chk {
+      appearance: none; width: 22px; height: 22px; border-radius: 7px;
+      border: 1.5px solid var(--quiet); background: transparent; display: grid; place-items: center; cursor: pointer;
+    }
+    .chk:checked { background: var(--key); border-color: var(--key); }
+    .chk:checked::after {
+      content: ""; width: 6px; height: 10px; border: solid var(--on-key);
+      border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px);
+    }
+    .item-name { font-size: 15px; font-weight: 600; }
+    .item-sub { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+    .right-col { display: flex; align-items: center; gap: 6px; }
+    .price-in {
+      appearance: none; border: 0; border-radius: 10px; background: var(--card); color: var(--text);
+      font: inherit; font-size: 14px; font-weight: 600; width: 68px; padding: 8px 6px; text-align: right;
+    }
+    .unit-sm { font-size: 12px; color: var(--quiet); }
+    .buy-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px 10px; border-radius: 10px; background: var(--key); color: var(--on-key);
+      text-decoration: none; font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .section-title { font-size: 15px; font-weight: 700; margin: 0; }
+    .quiet { font-size: 13px; color: var(--quiet); }
+    .foot { font-size: 12px; color: var(--quiet); text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <a href="./index.html">← 무드온 픽 홈</a>
+      <a href="./deals.html">올영·쿠팡 최저가 보드 →</a>
+    </nav>
+
+    <section class="card hero">
+      <div class="hero-top">
+        <p class="title">예상 혼수 가전 합계</p>
+        <span class="quiet" id="countLabel">0개 선택</span>
+      </div>
+      <div class="big-num"><span id="totalNum">0</span><span class="big-unit">만원</span></div>
+      <div class="bar-track"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+      <div class="hero-meta">
+        <span id="statusText">예산 안에서 여유 있어요</span>
+        <span class="quiet" id="remainText"></span>
+      </div>
+      <div class="budget-row">
+        <label class="quiet" for="budgetInput">목표 예산 (만원)</label>
+        <input id="budgetInput" class="budget-input" type="number" min="0" step="50" value="1500">
+      </div>
+    </section>
+
+    <div class="chips">
+      <button class="chip active" data-preset="all">전체 보기</button>
+      <button class="chip" data-preset="essential">필수만 추리기</button>
+      <button class="chip" data-preset="reset">초기화</button>
+    </div>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title">품목별 체크 · 금액 수정 · 최저가</h2>
+        <span class="quiet">자동 저장됨</span>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <p class="foot">※ 최저가 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </main>
+
+  <script>
+    const ITEMS = [
+      { id: 'tv', name: 'TV (65~75인치)', sub: '올레드 / QLED 기준', price: 220, essential: true, url: 'https://www.coupang.com/np/search?q=65%EC%9D%B8%EC%B9%98+QLED+TV' },
+      { id: 'fridge', name: '냉장고 (빌트인/비스포크)', sub: '4도어 기준', price: 240, essential: true, url: 'https://www.coupang.com/np/search?q=%EB%B9%84%EC%8A%A4%ED%8F%AC%ED%81%AC+4%EB%8F%84%EC%96%B4+%EB%83%89%EC%9E%A5%EA%B3%A0' },
+      { id: 'washer', name: '세탁기 + 건조기 타워', sub: '워시타워 / 원바디', price: 230, essential: true, url: 'https://www.coupang.com/np/search?q=LG+%EC%9B%8C%EC%8B%9C%ED%83%80%EC%9B%8C' },
+      { id: 'aircon', name: '에어컨 (2in1)', sub: '스탠드 + 벽걸이', price: 210, essential: true, url: 'https://www.coupang.com/np/search?q=2in1+%EC%97%90%EC%96%B4%EC%BB%A8' },
+      { id: 'vacuum', name: '무선 청소기', sub: '스테이션 일체형', price: 85, essential: true, url: 'https://www.coupang.com/np/search?q=%EC%98%A4%EB%B8%8C%EC%A0%9C+%EB%AC%B4%EC%84%A0%EC%B2%AD%EC%86%8C%EA%B8%B0' },
+      { id: 'robot', name: '로봇청소기', sub: '물걸레 자동세척 올인원', price: 140, essential: false, url: 'https://www.coupang.com/np/search?q=%EB%A1%9C%EB%B3%B4%EB%9D%BD+%EC%98%AC%EC%9D%B8%EC%9B%90+%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0' },
+      { id: 'dish', name: '식기세척기 (12~14인용)', sub: '빌트인 설치 포함', price: 110, essential: false, url: 'https://www.coupang.com/np/search?q=14%EC%9D%B8%EC%9A%A9+%EC%8B%9D%EA%B8%B0%EC%84%B8%EC%B2%99%EA%B8%B0' },
+      { id: 'styler', name: '의류관리기 (스타일러)', sub: '5벌용 기준', price: 130, essential: false, url: 'https://www.coupang.com/np/search?q=%EC%8A%A4%ED%83%80%EC%9D%BC%EB%9F%AC+5%EB%B2%8C' },
+      { id: 'purifier', name: '공기청정기 / 정수기', sub: '일시불 기준', price: 90, essential: false, url: 'https://www.coupang.com/np/search?q=%EC%BD%94%EC%9B%A8%EC%9D%B4+%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0' }
+    ];
+
+    const budgetInput = document.getElementById('budgetInput');
+    const listEl = document.getElementById('list');
+    const totalNum = document.getElementById('totalNum');
+    const countLabel = document.getElementById('countLabel');
+    const barFill = document.getElementById('barFill');
+    const statusText = document.getElementById('statusText');
+    const remainText = document.getElementById('remainText');
+
+    function loadState() {
+      const b = localStorage.getItem('web_budget');
+      if (b !== null) budgetInput.value = b;
+    }
+
+    function getItemState(item) {
+      const onRaw = localStorage.getItem('web_on_' + item.id);
+      const priceRaw = localStorage.getItem('web_price_' + item.id);
+      return {
+        on: onRaw === null ? item.essential : onRaw === '1',
+        price: priceRaw === null ? item.price : Number(priceRaw)
+      };
+    }
+
+    function render() {
+      listEl.innerHTML = '';
+      let total = 0, count = 0;
+
+      ITEMS.forEach(item => {
+        const st = getItemState(item);
+        if (st.on) { total += st.price; count += 1; }
+
+        const row = document.createElement('div');
+        row.className = 'item' + (st.on ? '' : ' off');
+
+        const chk = document.createElement('input');
+        chk.type = 'checkbox'; chk.className = 'chk'; chk.checked = st.on;
+
+        const info = document.createElement('div');
+        info.innerHTML = `<div class="item-name">${item.name}</div><div class="item-sub">${item.sub}</div>`;
+
+        const rcol = document.createElement('div');
+        rcol.className = 'right-col';
+
+        const pin = document.createElement('input');
+        pin.type = 'number'; pin.className = 'price-in'; pin.value = st.price; pin.min = 0; pin.step = 5;
+        const unit = document.createElement('span');
+        unit.className = 'unit-sm'; unit.textContent = '만';
+
+        const link = document.createElement('a');
+        link.className = 'buy-link';
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = '최저가';
+
+        rcol.append(pin, unit, link);
+
+        function toggle(val) {
+          localStorage.setItem('web_on_' + item.id, val ? '1' : '0');
+          render();
+        }
+        row.addEventListener('click', (e) => {
+          if (e.target === pin || e.target === chk || e.target === link) return;
+          toggle(!st.on);
+        });
+        chk.addEventListener('change', () => toggle(chk.checked));
+        pin.addEventListener('change', () => {
+          localStorage.setItem('web_price_' + item.id, String(Math.max(0, Number(pin.value || 0))));
+          render();
+        });
+
+        row.append(chk, info, rcol);
+        listEl.appendChild(row);
+      });
+
+      const budget = Math.max(1, Number(budgetInput.value || 0));
+      const pct = Math.min(100, Math.round((total / budget) * 100));
+      totalNum.textContent = total.toLocaleString('ko-KR');
+      countLabel.textContent = `${count}개 선택`;
+      barFill.style.width = pct + '%';
+
+      const diff = budget - total;
+      if (diff >= 0) {
+        statusText.textContent = `예산의 ${pct}% 사용`;
+        remainText.textContent = `${diff.toLocaleString('ko-KR')}만원 여유`;
+      } else {
+        statusText.textContent = `예산 초과 (${pct}%)`;
+        remainText.textContent = `${Math.abs(diff).toLocaleString('ko-KR')}만원 초과`;
+      }
+    }
+
+    budgetInput.addEventListener('change', () => {
+      localStorage.setItem('web_budget', String(Math.max(0, Number(budgetInput.value || 0))));
+      render();
+    });
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.preset;
+        if (mode === 'essential') {
+          ITEMS.forEach(i => localStorage.setItem('web_on_' + i.id, i.essential ? '1' : '0'));
+        } else if (mode === 'all') {
+          ITEMS.forEach(i => localStorage.setItem('web_on_' + i.id, '1'));
+        } else if (mode === 'reset') {
+          localStorage.setItem('web_budget', '1500');
+          budgetInput.value = '1500';
+          ITEMS.forEach(i => {
+            localStorage.setItem('web_on_' + i.id, i.essential ? '1' : '0');
+            localStorage.setItem('web_price_' + i.id, String(i.price));
+          });
+        }
+        render();
+      });
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
